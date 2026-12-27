@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#090708" />
+<meta name="description" content="Shop Minh Quân — Dịch vụ TikTok & MAKE FILE cho iOS FF với giao diện cinematic 3D tương tác." />
+<title>Shop Minh Quân — Dịch Vụ TikTok &amp; MAKE FILE cho iOS FF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --slate:#7c87a3;
+  --rose:#d49aa3;
+  --rose-l:#f1cbd0;
+  --wine:#1d1114;
+  --bg:#090708;
+  --bg-elev:#140e12;
+  --panel:rgba(255,255,255,.055);
+  --panel-strong:rgba(255,255,255,.095);
+  --line:rgba(241,203,208,.18);
+  --line-strong:rgba(241,203,208,.44);
+  --text:#faf4f6;
+  --muted:#c7b8c0;
+  --dim:#91828b;
+  --cyan:#69e3e8;
+  --pink-tt:#fe4a72;
+  --amber:#fbbf24;
+
+  --font-display:"Space Grotesk","Be Vietnam Pro",system-ui,sans-serif;
+  --font-body:"Be Vietnam Pro",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --r:24px;
+  --wrap:min(1220px,calc(100% - 48px));
+  --sw:336px;
+  --sh:430px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--rose-l);outline-offset:3px}
+.wrap{width:var(--wrap);margin:0 auto}
+
+/* Scroll reveal animation */
+.rv{
+  opacity:0;
+  transform:translateY(28px) scale(.985);
+  transition:opacity .75s var(--ease),transform .82s var(--ease);
+  will-change:opacity,transform;
+}
+.rv.in{
+  opacity:1;
+  transform:none;
+}
+[data-stagger] > *{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .65s var(--ease),transform .72s var(--ease);
+}
+[data-stagger].in > *{
+  opacity:1;
+  transform:none;
+}
+[data-stagger].in > *:nth-child(1){transition-delay:.04s}
+[data-stagger].in > *:nth-child(2){transition-delay:.11s}
+[data-stagger].in > *:nth-child(3){transition-delay:.18s}
+[data-stagger].in > *:nth-child(4){transition-delay:.25s}
+[data-stagger].in > *:nth-child(5){transition-delay:.32s}
+
+/* Global layered ambient background */
+.ambient-bg{
+  position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(242,214,218,.2),transparent 65%),
+    radial-gradient(circle at 10% 35%,rgba(124,135,163,.16),transparent 45%),
+    radial-gradient(circle at 90% 72%,rgba(107,35,64,.28),transparent 48%),
+    linear-gradient(180deg,#1a1620 0%,#140c10 42%,#090708 100%);
+}
+.mtx-overlay{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='%23d49aa3' fill-opacity='.22' font-family='monospace' font-size='12'><text x='6' y='18'>0 8 0 0</text><text x='42' y='48'>8 0 8</text><text x='8' y='78'>0 0 8 0</text><text x='56' y='108'>8 8 0</text></g></svg>");
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+}
+
+/* ============ PILL NAVBAR ============ */
+.nav-shell{
+  position:fixed;top:16px;left:50%;z-index:60;
+  width:min(1020px,calc(100% - 32px));
+  transform:translate(-50%,0);
+  transition:transform .5s var(--ease);
+}
+.pill{
+  display:flex;align-items:center;gap:8px;
+  height:62px;padding:7px 8px;
+  border-radius:999px;background:#fff;color:#171319;
+  box-shadow:0 16px 46px rgba(9,7,8,.42);
+  transition:box-shadow .4s var(--ease);
+}
+.nav-shell.scrolled .pill{box-shadow:0 20px 56px rgba(0,0,0,.62)}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font:700 15px var(--font-display);letter-spacing:.03em;padding-right:8px;
+  white-space:nowrap;
+}
+.logo-mark{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(145deg,#2a1722,#0f0c10);
+  display:grid;place-items:center;flex:none;
+}
+.logo-mark svg{width:22px;height:22px}
+.links{display:flex;align-items:center;gap:2px;margin-left:6px}
+.links button{
+  padding:10px 14px;border-radius:999px;
+  font-size:13px;font-weight:600;color:#5c555e;
+  transition:background .3s var(--ease),color .3s var(--ease);
+}
+.links button:hover{background:#f4ecef;color:#171319}
+.links button.on{background:#efe5ea;color:#171319}
+.spacer{flex:1}
+.fb-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  height:46px;padding:0 20px;border-radius:999px;
+  background:#18141a;color:#fff;
+  font-size:13px;font-weight:700;letter-spacing:.03em;
+  transition:transform .3s var(--ease),background .3s,box-shadow .3s;
+  white-space:nowrap;
+}
+.fb-btn:hover{background:#322630;transform:translateY(-2px);box-shadow:0 8px 22px rgba(24,20,26,.28)}
+.fb-btn:active{transform:scale(.96)}
+.fb-btn svg{width:16px;height:16px;flex:none}
+.burger{
+  display:none;width:46px;height:46px;border-radius:50%;
+  background:#f1e9ed;place-items:center;flex:none;
+}
+.burger span{
+  display:block;width:18px;height:2px;background:#171319;
+  border-radius:2px;position:relative;transition:background .3s;
+}
+.burger span:before,.burger span:after{
+  content:"";position:absolute;left:0;width:18px;height:2px;
+  background:#171319;border-radius:2px;transition:transform .4s var(--ease);
+}
+.burger span:before{top:-6px}
+.burger span:after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span:before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:after{transform:translateY(-6px) rotate(-45deg)}
+.mpanel{
+  display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);
+  background:#fff;color:#171319;border-radius:28px;padding:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+  opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);
+  transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s;
+}
+.mpanel.open{opacity:1;visibility:visible;transform:none}
+.mpanel nav{display:flex;flex-direction:column;gap:4px}
+.mpanel nav button,.mpanel nav a{
+  padding:13px 16px;border-radius:16px;text-align:left;
+  font-weight:600;font-size:14px;color:#3a3239;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.mpanel nav button:hover,.mpanel nav a:hover,.mpanel nav .on{background:#f4eef1}
+
+/* ============ SCREEN 1: CINEMATIC LANDING ============ */
+.landing{
+  position:fixed;inset:0;z-index:40;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,var(--slate) 0%,var(--rose) 38%,#4b1c30 68%,var(--wine) 84%,var(--bg) 100%);
+  transition:opacity .85s var(--ease),transform .95s var(--ease),filter .85s var(--ease),visibility .85s;
+}
+.landing.hidden{
+  opacity:0;transform:scale(1.06);filter:blur(16px);visibility:hidden;pointer-events:none;
+}
+.landing:before{
+  content:"";position:absolute;inset:-10%;z-index:-3;
+  background:radial-gradient(ellipse 68% 48% at 50% 18%,rgba(255,255,255,.92),rgba(242,214,218,.48) 24%,rgba(124,135,163,.12) 48%,transparent 68%);
+  filter:blur(28px);animation:glowPulse 9s ease-in-out infinite alternate;
+}
+@keyframes glowPulse{from{transform:scale(.96);opacity:.78}to{transform:scale(1.06);opacity:1}}
+#matrix{
+  position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.52;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 2%,#000 28%,#000 68%,transparent 96%);
+  mask-image:linear-gradient(to bottom,transparent 2%,#000 28%,#000 68%,transparent 96%);
+}
+.hero-wave{
+  position:absolute;left:-4%;right:-4%;bottom:-1px;height:36%;z-index:-1;pointer-events:none;
+}
+
+/* Floating stickers on Landing Page */
+.float-stickers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fsticker{
+  position:absolute;display:inline-flex;align-items:center;gap:10px;
+  padding:10px 16px;border-radius:20px;
+  background:rgba(20,12,17,.62);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 22px 48px rgba(0,0,0,.42);
+  animation:floatY 6.5s ease-in-out infinite;
+  font:600 12px var(--font-mono);color:#fff;
+}
+.fsticker.s1{left:5%;top:26%;transform:rotate(-8deg);animation-delay:-.6s}
+.fsticker.s2{left:10%;bottom:24%;transform:rotate(6deg);animation-delay:-2.1s}
+.fsticker.s3{right:6%;top:25%;transform:rotate(7deg);animation-delay:-1.2s}
+.fsticker.s4{right:11%;bottom:23%;transform:rotate(-6deg);animation-delay:-3s}
+.fsticker svg{width:22px;height:22px;flex:none}
+@keyframes floatY{50%{margin-top:-14px}}
+@media(max-width:960px){.float-stickers{display:none}}
+
+.landing-main{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 36px;position:relative;z-index:2;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);
+  background:rgba(20,13,17,.58);backdrop-filter:blur(14px);
+  font:500 11px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;
+  color:#f6e8ec;margin-bottom:28px;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--rose-l);box-shadow:0 0 10px var(--rose-l)}
+.landing h1{
+  font:700 clamp(38px,6.8vw,86px)/1.03 var(--font-display);
+  letter-spacing:-.05em;color:#fff;
+  text-shadow:0 8px 44px rgba(15,7,12,.32);
+  max-width:980px;text-wrap:balance;
+}
+.landing h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.landing h1 .ln>span{
+  display:inline-block;transform:translateY(110%);
+  animation:rise 1s var(--ease) forwards;animation-delay:calc(.18s + var(--i)*.13s);
+}
+.landing h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#fff 10%,#f6d3dc 55%,#cfd5ee);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+@keyframes rise{to{transform:none}}
+.landing-sub{
+  max-width:580px;margin:24px auto 0;
+  color:rgba(255,255,255,.88);font-size:clamp(14px,1.45vw,17px);line-height:1.75;
+  opacity:0;transform:translateY(18px);animation:fadeUp .9s var(--ease) .45s forwards;
+}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.landing-cta{
+  margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  opacity:0;transform:translateY(18px);animation:fadeUp .9s var(--ease) .58s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:999px;padding:15px 28px;
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s,border-color .3s;
+}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover svg.arr{transform:translateX(4px)}
+.btn-white{background:#fff;color:#171319;box-shadow:0 14px 38px rgba(9,7,8,.34)}
+.btn-white:hover{transform:translateY(-3px);background:#f8ebef;box-shadow:0 20px 48px rgba(9,7,8,.46)}
+.btn-rose{background:linear-gradient(125deg,#f3dce2,#c88b9d);color:#201218;box-shadow:0 10px 28px rgba(185,123,151,.25)}
+.btn-rose:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 38px rgba(185,123,151,.36)}
+.btn-line{border:1px solid var(--line-strong);color:var(--rose-l);background:rgba(212,154,163,.09)}
+.btn-line:hover{background:var(--rose-l);color:#1e1318;transform:translateY(-2px)}
+.landing-foot{
+  width:min(780px,calc(100% - 40px));margin:0 auto 28px;
+  display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;
+  position:relative;z-index:2;
+  font:500 11px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);
+}
+.landing-foot span{display:inline-flex;align-items:center;gap:8px}
+.landing-foot span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose-l);opacity:.75}
+
+/* ============ SCREEN 2: SERVICE WEBSITE ============ */
+.service-app{
+  opacity:0;transform:translateY(26px) scale(.985);filter:blur(10px);
+  transition:opacity .9s var(--ease),transform .95s var(--ease),filter .9s var(--ease);
+  pointer-events:none;height:0;overflow:hidden;
+}
+.service-app.active{
+  opacity:1;transform:none;filter:none;pointer-events:auto;height:auto;overflow:visible;
+}
+main{padding-top:114px}
+.sec{padding:76px 0}
+.sec.view-hidden{display:none}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.kicker{
+  font:600 11px var(--font-mono);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:10px;display:inline-flex;align-items:center;gap:8px;
+}
+.sec h2{font:700 clamp(32px,4.6vw,56px)/1.03 var(--font-display);letter-spacing:-.045em}
+.sec-note{color:var(--muted);font-size:14px;line-height:1.75;max-width:430px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:8px 0}
+
+/* Sticker Strips */
+.tt-strip,.ff-strip{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;
+}
+.tt-pill,.ff-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.045);
+  font:600 11.5px var(--font-mono);color:var(--text);
+  transition:transform .25s var(--ease),border-color .25s;
+}
+.tt-pill:hover,.ff-pill:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.tt-pill .plus-dot{
+  width:18px;height:18px;border-radius:50%;background:var(--pink-tt);
+  display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;line-height:1;
+}
+.tt-pill svg,.ff-pill svg{width:15px;height:15px;flex:none}
+.ff-pill .ff-tag{
+  padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;
+  background:rgba(251,191,36,.16);color:var(--amber);border:1px solid rgba(251,191,36,.35);
+}
+
+/* ============ SECTION 1: TIKTOK — ROTATING 3D CAROUSEL ============ */
+.stage{
+  position:relative;height:468px;perspective:1450px;
+  touch-action:pan-y;cursor:grab;outline:none;
+  user-select:none;-webkit-user-select:none;
+}
+.stage.drag{cursor:grabbing}
+.slide{
+  position:absolute;left:50%;top:16px;
+  width:var(--sw);height:var(--sh);
+  transform-style:preserve-3d;
+  transition:transform .95s var(--ease),opacity .65s var(--ease),filter .65s var(--ease);
+  will-change:transform,opacity;backface-visibility:hidden;
+}
+.stage.drag .slide{transition:none}
+.scard{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  width:100%;height:100%;padding:26px;
+  border-radius:28px;overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 88% 12%,rgba(254,74,114,.2),transparent 46%),
+    radial-gradient(circle at 12% 88%,rgba(105,227,232,.14),transparent 44%),
+    linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 68%),
+    #140d11;
+  backdrop-filter:blur(16px);
+  box-shadow:0 32px 76px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:border-color .4s,box-shadow .45s;
+}
+.slide.act .scard{
+  border-color:var(--line-strong);
+  box-shadow:0 38px 92px rgba(0,0,0,.64),0 0 54px rgba(212,154,163,.18),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.scard-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tt-brand{
+  display:inline-flex;align-items:center;gap:7px;
+  font:600 11px var(--font-mono);letter-spacing:.08em;color:var(--rose-l);
+  padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(241,203,208,.28);background:rgba(212,154,163,.1);
+}
+.tt-brand svg{width:14px;height:14px}
+.hot-badge{
+  font:700 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;
+  color:#1d1114;background:var(--rose-l);padding:5px 10px;border-radius:999px;
+}
+.scard-sticker{
+  margin-top:16px;display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:16px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+}
+.scard-av{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,#fe4a72,#69e3e8);
+  display:grid;place-items:center;font:700 12px var(--font-display);color:#fff;flex:none;
+}
+.scard-av-info{min-width:0;flex:1}
+.scard-av-info b{display:block;font-size:12px;line-height:1.2}
+.scard-av-info small{font-size:10.5px;color:var(--muted)}
+.tt-follow-chip{
+  padding:5px 11px;border-radius:999px;background:var(--pink-tt);color:#fff;
+  font:700 10.5px var(--font-body);letter-spacing:.02em;white-space:nowrap;
+}
+.scard-mid{margin:auto 0;padding:12px 0}
+.scard-price{
+  font:700 clamp(46px,5.6vw,64px)/.95 var(--font-display);
+  letter-spacing:-.055em;color:#fff;
+  text-shadow:0 6px 26px rgba(212,154,163,.22);
+}
+.scard-qty{
+  margin-top:10px;font:600 20px var(--font-mono);letter-spacing:.02em;color:var(--rose-l);
+}
+.scard-desc{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.scard-meta{
+  display:flex;gap:14px;margin-top:10px;
+  font:500 11px var(--font-mono);color:var(--dim);
+}
+.scard-bot .btn{width:100%;padding:13px 20px;font-size:12px}
+
+.ctrls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.arrow{
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.05);
+  display:grid;place-items:center;color:var(--rose-l);
+  transition:transform .35s var(--ease),background .3s,border-color .3s;
+}
+.arrow:hover{transform:scale(1.08);background:rgba(212,154,163,.16);border-color:var(--rose-l)}
+.arrow:active{transform:scale(.92)}
+.arrow svg{width:18px;height:18px}
+.cdots{display:flex;gap:7px;align-items:center}
+.cdot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.26);transition:width .45s var(--ease),background .3s;padding:0}
+.cdot.on{width:26px;background:var(--rose-l)}
+.cnt{font:500 12px var(--font-mono);color:var(--muted);min-width:44px;text-align:center}
+
+/* ============ SECTION 2: MAKE FILE + THREE.JS 3D MODEL ============ */
+.viewer-wrap{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-bottom:44px;
+}
+.canvas-card{
+  position:relative;height:460px;border-radius:28px;overflow:hidden;
+  border:1px solid var(--line-strong);
+  background:
+    radial-gradient(circle at center,rgba(27,34,52,.85) 0%,rgba(9,10,15,.96) 75%),
+    linear-gradient(180deg,#1a1218,#0c080b);
+  box-shadow:0 28px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);
+}
+#humanCanvas{width:100%;height:100%;display:block;cursor:grab}
+#humanCanvas:active{cursor:grabbing}
+.viewer-hud{
+  position:absolute;top:16px;left:16px;right:16px;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2;
+}
+.hud-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(12,8,11,.72);backdrop-filter:blur(10px);
+  border:1px solid var(--line);font:600 10.5px var(--font-mono);color:var(--rose-l);
+}
+.hotspots{position:absolute;inset:0;pointer-events:none;z-index:3}
+.hs{
+  position:absolute;transform:translate(-50%,-50%);
+  pointer-events:auto;
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #fff;background:rgba(212,154,163,.88);
+  box-shadow:0 0 0 0 rgba(241,203,208,.75),0 6px 18px rgba(0,0,0,.5);
+  display:grid;place-items:center;
+  animation:pulseRing 2.2s infinite;
+  transition:transform .25s var(--ease),background .25s;
+}
+.hs:hover,.hs.on{transform:translate(-50%,-50%) scale(1.22);background:var(--pink-tt)}
+.hs span{
+  position:absolute;left:34px;white-space:nowrap;
+  padding:4px 9px;border-radius:8px;
+  background:rgba(10,6,9,.86);border:1px solid var(--line);
+  font:600 10.5px var(--font-mono);color:#fff;
+  pointer-events:none;
+}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(241,203,208,.72)}
+  70%{box-shadow:0 0 0 11px rgba(241,203,208,0)}
+  100%{box-shadow:0 0 0 0 rgba(241,203,208,0)}
+}
+.viewer-panel{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:28px;border-radius:28px;border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  backdrop-filter:blur(14px);
+}
+.part-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.part-pill{
+  padding:7px 13px;border-radius:999px;font:600 11.5px var(--font-mono);
+  border:1px solid var(--line);color:var(--muted);
+  transition:all .25s var(--ease);
+}
+.part-pill:hover{border-color:var(--rose-l);color:#fff}
+.part-pill.on{background:var(--rose-l);color:#1d1114;border-color:var(--rose-l)}
+.panel-detail{
+  margin:20px 0;padding:20px;border-radius:20px;
+  border:1px solid var(--line);background:rgba(10,7,9,.52);
+}
+.panel-detail .pd-price{font:700 38px var(--font-display);color:var(--rose-l);letter-spacing:-.04em}
+.panel-detail h4{font:700 22px var(--font-display);margin-top:4px}
+.panel-detail p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65}
+
+.group-block{margin-top:34px}
+.group-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--line);
+}
+.group-head h3{
+  font:700 22px var(--font-display);letter-spacing:-.02em;
+  display:flex;align-items:center;gap:12px;
+}
+.group-head h3 span{
+  font:600 11px var(--font-mono);letter-spacing:.14em;color:var(--rose);
+  border:1px solid var(--line);border-radius:999px;padding:4px 10px;
+}
+.group-head p{font:500 12px var(--font-mono);color:var(--dim);letter-spacing:.08em}
+.bento-aim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bento-loc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gcard{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  padding:24px;border-radius:24px;border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 90% 10%,rgba(124,135,163,.16),transparent 55%),
+    linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 70%),
+    rgba(20,14,18,.78);
+  backdrop-filter:blur(14px);
+  box-shadow:0 18px 46px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .4s var(--ease),border-color .35s,box-shadow .4s;
+}
+.gcard:hover{
+  transform:translateY(-6px);border-color:var(--line-strong);
+  box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 36px rgba(212,154,163,.1);
+}
+.gcard-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.ff-sticker{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 10px;border-radius:10px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  font:700 10.5px var(--font-mono);color:var(--rose-l);
+}
+.ff-sticker svg{width:16px;height:16px}
+.ff-badge-mini{
+  padding:4px 9px;border-radius:999px;
+  background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.32);
+  font:700 9.5px var(--font-mono);letter-spacing:.08em;color:var(--amber);
+}
+.gcard-name{font:700 22px/1.2 var(--font-display);letter-spacing:-.025em;color:#fff}
+.gcard-desc{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65}
+.gcard-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);
+}
+.gcard-price{font:700 28px var(--font-display);letter-spacing:-.04em;color:var(--rose-l)}
+.gcard-foot .btn{padding:11px 18px;font-size:11.5px}
+
+/* ============ EXTRA SECTIONS (PROCESS, HIGHLIGHTS, FAQ) ============ */
+.steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.step-card{
+  padding:26px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+}
+.step-num{font:700 12px var(--font-mono);color:var(--rose);letter-spacing:.16em;margin-bottom:16px}
+.step-card h3{font:700 19px var(--font-display);margin-bottom:8px}
+.step-card p{font-size:13px;color:var(--muted);line-height:1.7}
+
+.hl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hl-card{
+  padding:28px;border-radius:24px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+}
+.hl-ic{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(212,154,163,.12);border:1px solid var(--line);color:var(--rose-l);
+  margin-bottom:18px;
+}
+.hl-ic svg{width:22px;height:22px}
+.hl-card h3{font:700 19px var(--font-display);margin-bottom:8px}
+.hl-card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq{display:flex;flex-direction:column;gap:12px}
+.qa{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.04);transition:border-color .35s,background .35s}
+.qa.open{border-color:var(--line-strong);background:rgba(255,255,255,.07)}
+.qa .q{
+  display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;
+  padding:19px 22px;text-align:left;font:600 15.5px/1.4 var(--font-display);
+}
+.qa .pm{
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);
+  display:grid;place-items:center;flex:none;position:relative;transition:transform .4s var(--ease);
+}
+.qa .pm:before,.qa .pm:after{content:"";position:absolute;width:12px;height:1.6px;background:var(--rose-l);border-radius:2px;transition:transform .4s var(--ease)}
+.qa .pm:after{transform:rotate(90deg)}
+.qa.open .pm{transform:rotate(180deg)}
+.qa.open .pm:after{transform:rotate(0)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qa.open .a{grid-template-rows:1fr}
+.qa .a>div{overflow:hidden}
+.qa .a p{padding:0 22px 20px;color:var(--muted);font-size:13.5px;line-height:1.8}
+
+/* ============ FOOTER ============ */
+footer{
+  margin-top:40px;padding:48px 0 38px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,transparent,rgba(29,17,20,.65));
+}
+.foot-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding:34px 38px;border-radius:28px;border:1px solid var(--line-strong);
+  background:linear-gradient(125deg,rgba(124,135,163,.24),rgba(212,154,163,.16) 52%,rgba(29,17,20,.7));
+  backdrop-filter:blur(12px);
+}
+.foot-cta h3{font:700 clamp(22px,3vw,30px)/1.15 var(--font-display);letter-spacing:-.03em}
+.foot-cta p{color:var(--muted);font-size:13.5px;margin-top:6px}
+.foot-bottom{
+  margin-top:28px;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim);
+}
+
+/* ============ PURCHASE MODAL ============ */
+.veil{
+  position:fixed;inset:0;z-index:90;background:rgba(6,4,6,.74);backdrop-filter:blur(0);
+  display:grid;place-items:center;padding:20px;
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),backdrop-filter .4s var(--ease),visibility .4s;
+}
+.veil.open{opacity:1;visibility:visible;backdrop-filter:blur(12px)}
+.modal{
+  position:relative;width:min(470px,100%);padding:30px;border-radius:28px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(155deg,#24171e,#100b0e 75%);
+  box-shadow:0 36px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.16);
+  transform:translateY(28px) scale(.96);opacity:0;transition:transform .5s var(--ease),opacity .4s var(--ease);
+}
+.veil.open .modal{transform:none;opacity:1}
+.mclose{
+  position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--text);transition:transform .35s var(--ease),background .25s;
+}
+.mclose:hover{transform:rotate(90deg);background:rgba(255,255,255,.14)}
+.mclose svg{width:16px;height:16px}
+.modal-cat{font:600 10.5px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.modal h3{font:700 26px/1.15 var(--font-display);letter-spacing:-.03em;padding-right:34px}
+.modal-box{
+  margin:22px 0;padding:18px 20px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+}
+.modal-price{font:700 34px var(--font-display);color:var(--rose-l);letter-spacing:-.04em}
+.modal-qty{font:600 14px var(--font-mono);color:var(--text)}
+.modal-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;min-width:140px;padding:13px 18px;font-size:12px}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .viewer-wrap{grid-template-columns:1fr}
+  .canvas-card{height:400px}
+  .bento-aim,.hl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq-wrap{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:860px){
+  .links{display:none}
+  .burger{display:grid}
+  .mpanel{display:block}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media(max-width:640px){
+  :root{--wrap:calc(100% - 32px);--sw:268px;--sh:412px}
+  .stage{height:448px;perspective:1100px}
+  .bento-aim,.bento-loc,.hl-grid,.steps-grid{grid-template-columns:1fr}
+  .fb-btn span{display:none}
+  .fb-btn{width:46px;padding:0;justify-content:center}
+  .foot-cta{padding:24px 20px}
+  .foot-cta .btn{width:100%}
+  .hs span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;animation-delay:0s!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .landing h1 .ln>span,.landing-sub,.landing-cta,.rv,[data-stagger] > *{transform:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-bg" aria-hidden="true"></div>
+<div class="mtx-overlay" aria-hidden="true"></div>
+
+<!-- SHARED PILL NAVBAR -->
+<header class="nav-shell" id="nav">
+  <div class="pill">
+    <a href="#top" class="logo" id="logoBtn" aria-label="Quay lại màn hình chính">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f1cbd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 4 20h4l1.4-3.4h5.2L16 20h4L12 3Z"/>
+          <path d="m10.4 13.2 1.6-4 1.6 4"/>
+        </svg>
+      </span>
+      <span>SHOP MINH QUÂN</span>
+    </a>
+
+    <nav class="links" aria-label="Điều hướng chính">
+      <button type="button" class="on" data-nav="landing">Trang chủ</button>
+      <button type="button" data-nav="tt">TikTok</button>
+      <button type="button" data-nav="makefile">MAKE FILE cho iOS FF</button>
+      <button type="button" data-nav="process">Quy trình</button>
+      <button type="button" data-nav="faq">FAQ</button>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <a class="fb-btn" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ qua Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+      <span>LIÊN HỆ</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="mpanel"><span></span></button>
+  </div>
+
+  <div class="mpanel" id="mpanel">
+    <nav aria-label="Điều hướng di động">
+      <button type="button" class="on" data-nav="landing">Trang chủ</button>
+      <button type="button" data-nav="tt">TikTok</button>
+      <button type="button" data-nav="makefile">MAKE FILE cho iOS FF</button>
+      <button type="button" data-nav="process">Quy trình</button>
+      <button type="button" data-nav="faq">FAQ</button>
+      <a href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Liên hệ Facebook</a>
+    </nav>
+  </div>
+</header>
+
+<!-- SCREEN 1: CINEMATIC LANDING PAGE -->
+<section class="landing" id="landing" aria-label="Màn hình giới thiệu">
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="float-stickers" aria-hidden="true">
+    <div class="fsticker s1">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M15 3v10.2a3.8 3.8 0 1 1-2.8-3.66V6.8a6.8 6.8 0 1 0 5.8 6.7V8.4c1.2.86 2.65 1.35 4.2 1.35V6.6c-2.3 0-4.2-1.6-4.4-3.6H15Z" fill="#69e3e8"/><path d="M14 4v10.2a3.8 3.8 0 1 1-2.8-3.66V7.8a6.8 6.8 0 1 0 5.8 6.7V9.4c1.2.86 2.65 1.35 4.2 1.35V7.6c-2.3 0-4.2-1.6-4.4-3.6H14Z" fill="#fe4a72" fill-opacity=".85"/></svg>
+      <span>TikTok · FL</span>
+    </div>
+    <div class="fsticker s2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f1cbd0" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>+ Follow</span>
+    </div>
+    <div class="fsticker s3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      <span>iOS FF · AIM</span>
+    </div>
+    <div class="fsticker s4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#69e3e8" stroke-width="2"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></svg>
+      <span>BOOYAH</span>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 145C200 85 380 205 600 160S990 65 1210 125 1370 175 1440 135V320H0Z" fill="#2a0f1e" fill-opacity=".58"/>
+    <path d="M0 210C240 160 410 265 670 215S1060 150 1260 200 1400 220 1440 200V320H0Z" fill="#0e090c" fill-opacity=".92"/>
+  </svg>
+
+  <div class="landing-main">
+    <div class="badge"><i></i><span>Shop Minh Quân · TikTok &amp; iOS FF</span></div>
+    <h1>
+      <span class="ln"><span style="--i:0">Không gian dịch vụ</span></span>
+      <span class="ln"><span style="--i:1"><em>tối giản &amp; gọn gàng</em></span></span>
+    </h1>
+    <p class="landing-sub">Danh mục TikTok và MAKE FILE cho iOS FF tích hợp mô hình Maxim 3D tương tác, sticker theo chủ đề và liên hệ trực tiếp qua Facebook.</p>
+    <div class="landing-cta">
+      <button type="button" class="btn btn-white" id="enterTtBtn">
+        <span>Dịch vụ TikTok</span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button type="button" class="btn btn-line" id="enterMkBtn">
+        <span>MAKE FILE cho iOS FF</span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="landing-foot">
+    <span>TikTok · 7 gói</span>
+    <span>MAKE FILE cho iOS FF · 3D</span>
+    <span>Hỗ trợ qua Facebook</span>
+  </div>
+</section>
+
+<!-- SCREEN 2: SERVICE WEBSITE -->
+<div class="service-app" id="serviceApp" aria-hidden="true">
+  <main id="top">
+    <!-- SECTION 1: TIKTOK -->
+    <section class="sec" id="tt" aria-labelledby="ttTitle">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="kicker">Dịch vụ · TikTok · Rotating 3D Carousel</p>
+            <h2 id="ttTitle">TikTok</h2>
+          </div>
+          <p class="sec-note">Các gói buff FL cho kênh TikTok. Kéo chuột, vuốt trên điện thoại hoặc dùng phím ← → để xoay giữa 7 gói.</p>
+        </div>
+
+        <div class="tt-strip rv" data-stagger aria-label="Sticker chủ đề TikTok">
+          <span class="tt-pill"><svg viewBox="0 0 24 24" fill="none"><path d="M15 3v10.2a3.8 3.8 0 1 1-2.8-3.66V6.8a6.8 6.8 0 1 0 5.8 6.7V8.4c1.2.86 2.65 1.35 4.2 1.35V6.6c-2.3 0-4.2-1.6-4.4-3.6H15Z" fill="#69e3e8"/><path d="M14 4v10.2a3.8 3.8 0 1 1-2.8-3.66V7.8a6.8 6.8 0 1 0 5.8 6.7V9.4c1.2.86 2.65 1.35 4.2 1.35V7.6c-2.3 0-4.2-1.6-4.4-3.6H14Z" fill="#fe4a72" fill-opacity=".85"/></svg>TikTok FL</span>
+          <span class="tt-pill"><span class="plus-dot">+</span>Nút Follow</span>
+          <span class="tt-pill"><svg viewBox="0 0 24 24" fill="#fe4a72"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.4 5c2.2 0 3.7 1.2 4.6 2.6C11.9 6.2 13.4 5 15.6 5c4 0 5.9 4.2 3.9 7.5C19 16.5 12 21 12 21Z"/></svg>Tăng tương tác</span>
+          <span class="tt-pill"><svg viewBox="0 0 24 24" fill="#69e3e8"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Hỗ trợ nhanh</span>
+        </div>
+
+        <div class="stage rv" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Danh sách 7 gói TikTok"></div>
+        <div class="ctrls rv">
+          <button class="arrow" id="prev" aria-label="Gói trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="cdots" id="cdots"></div>
+          <span class="cnt" id="ccnt" aria-live="polite">1 / 7</span>
+          <button class="arrow" id="next" aria-label="Gói kế tiếp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MAKE FILE cho iOS FF WITH THREE.JS 3D MODEL -->
+    <section class="sec view-hidden" id="makefile" aria-labelledby="mkTitle">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="kicker">Dịch vụ · Free Fire · Three.js 3D Interactive</p>
+            <h2 id="mkTitle">MAKE FILE cho iOS FF</h2>
+          </div>
+          <p class="sec-note">Kéo để xoay mô hình 3D Maxim, bấm vào các chấm hotspot trên từng bộ phận để xem dịch vụ tương ứng cho iOS FF.</p>
+        </div>
+
+        <!-- Free Fire Sticker Strip -->
+        <div class="ff-strip rv" data-stagger aria-label="Sticker Free Fire">
+          <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></svg>BOOYAH <span class="ff-tag">iOS FF</span></span>
+          <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#f1cbd0" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>AIM LOCK</span>
+          <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fe4a72" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>DRAG HS</span>
+          <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#69e3e8" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>ĐỊNH VỊ</span>
+          <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h13l2-2h3v4h-2l-2 2H9l-2 4H4l1-4H3z"/></svg>WEAPON ESP</span>
+          <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#f1cbd0" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg>iOS NATIVE</span>
+        </div>
+
+        <!-- 3D Humanoid Viewer -->
+        <div class="viewer-wrap rv" data-stagger>
+          <div class="canvas-card" id="canvasCard">
+            <div class="viewer-hud">
+              <span class="hud-chip">3D MAXIM · Kéo để xoay</span>
+              <span class="hud-chip" id="hudPart">Đang chọn: Aim Head</span>
+            </div>
+            <canvas id="humanCanvas" aria-label="Mô hình 3D Maxim tương tác"></canvas>
+            <div class="hotspots" id="hotspots"></div>
+          </div>
+
+          <aside class="viewer-panel" aria-live="polite">
+            <div>
+              <p class="kicker" style="margin-bottom:6px">Tùy chọn theo bộ phận</p>
+              <h3 style="font:700 22px var(--font-display)">Chọn điểm trên mô hình</h3>
+              <div class="part-pills" id="partPills"></div>
+            </div>
+
+            <div class="panel-detail" id="panelDetail"></div>
+
+            <button type="button" class="btn btn-rose" id="panelBuyBtn" style="width:100%">Liên hệ mục này</button>
+          </aside>
+        </div>
+
+        <div class="group-block rv">
+          <div class="group-head">
+            <h3>A. AIM <span>5 dịch vụ</span></h3>
+            <p>39K — 59K</p>
+          </div>
+          <div class="bento-aim" id="aimGrid" data-stagger></div>
+        </div>
+
+        <div class="group-block rv" style="margin-top:44px">
+          <div class="group-head">
+            <h3>B. ĐỊNH VỊ <span>2 dịch vụ</span></h3>
+            <p>80K</p>
+          </div>
+          <div class="bento-loc" id="locGrid" data-stagger></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="divider"></div></div>
+
+    <!-- SECTION 3: PROCESS -->
+    <section class="sec" id="process" aria-labelledby="procTitle">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div>
+            <p class="kicker">Quy trình làm việc</p>
+            <h2 id="procTitle">4 bước đơn giản</h2>
+          </div>
+          <p class="sec-note">Toàn bộ bước trao đổi và xác nhận đều thực hiện trực tiếp qua Facebook để rõ ràng nhất.</p>
+        </div>
+        <div class="steps-grid rv" data-stagger>
+          <article class="step-card"><div class="step-num">BƯỚC 01</div><h3>Chọn gói dịch vụ</h3><p>Xem thông tin chi tiết ở khu vực TikTok hoặc MAKE FILE cho iOS FF và bấm chọn mục phù hợp.</p></article>
+          <article class="step-card"><div class="step-num">BƯỚC 02</div><h3>Mở bảng xác nhận</h3><p>Kiểm tra lại đúng tên gói, số lượng FL hoặc phân nhóm AIM / ĐỊNH VỊ cùng mức giá niêm yết.</p></article>
+          <article class="step-card"><div class="step-num">BƯỚC 03</div><h3>Nhắn tin Facebook</h3><p>Chuyển thẳng tới trang Facebook chính thức để gửi yêu cầu và trao đổi cụ thể.</p></article>
+          <article class="step-card"><div class="step-num">BƯỚC 04</div><h3>Hoàn tất &amp; hỗ trợ</h3><p>Nhận phản hồi, hướng dẫn và hỗ trợ theo đúng gói đã thống nhất trong cuộc trò chuyện.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HIGHLIGHTS -->
+    <section class="sec" style="padding-top:16px" aria-label="Điểm nổi bật">
+      <div class="wrap hl-grid rv" data-stagger>
+        <article class="hl-card">
+          <span class="hl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Giao diện minh bạch</h3>
+          <p>Giá và danh mục hiển thị công khai, không phát sinh bước thanh toán tự động ẩn.</p>
+        </article>
+        <article class="hl-card">
+          <span class="hl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Phản hồi trực tiếp</h3>
+          <p>Mọi yêu cầu được trao đổi thẳng qua Facebook, dễ theo dõi và hỏi đáp trước khi chốt.</p>
+        </article>
+        <article class="hl-card">
+          <span class="hl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 17 10 11l4 4 6-6"/><path d="M14 9h6v6"/></svg></span>
+          <h3>Tối ưu đa thiết bị</h3>
+          <p>Carousel 3D và mô hình người đều hỗ trợ cảm ứng, chuột và bàn phím mượt mà.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FAQ -->
+    <section class="sec" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap faq-wrap">
+        <div class="rv">
+          <p class="kicker">Câu hỏi thường gặp</p>
+          <h2 id="faqTitle">Giải đáp nhanh</h2>
+          <p class="sec-note" style="margin-top:12px">Các thông tin phổ biến trước khi bạn nhắn tin qua Facebook.</p>
+        </div>
+        <div class="faq rv" id="faqList" data-stagger></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-cta rv">
+        <div>
+          <h3>Cần tư vấn hoặc xác nhận đơn?</h3>
+          <p>Nhấn để mở trang Facebook và trao đổi trực tiếp.</p>
+        </div>
+        <a class="btn btn-white" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+          <span>Liên hệ Facebook</span>
+        </a>
+      </div>
+      <div class="foot-bottom rv">
+        <span>© 2026 Shop Minh Quân</span>
+        <span>Giao diện danh mục &amp; mô hình 3D minh họa — liên hệ trực tiếp qua Facebook.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- PURCHASE MODAL -->
+<div class="veil" id="veil" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="mclose" id="mclose" aria-label="Đóng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-cat" id="mCat"></div>
+    <h3 id="mTitle"></h3>
+    <div class="modal-box">
+      <span class="modal-price" id="mPrice"></span>
+      <span class="modal-qty" id="mQty"></span>
+    </div>
+    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-line" id="mCancel">Đóng</button>
+      <a class="btn btn-rose" id="mConfirm" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+        <span>Tiếp tục liên hệ</span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FB_URL = 'https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr';
+
+/* ---------- SVG ICONS ---------- */
+const TT_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M15 3v10.2a3.8 3.8 0 1 1-2.8-3.66V6.8a6.8 6.8 0 1 0 5.8 6.7V8.4c1.2.86 2.65 1.35 4.2 1.35V6.6c-2.3 0-4.2-1.6-4.4-3.6H15Z" fill="#69e3e8"/><path d="M14 4v10.2a3.8 3.8 0 1 1-2.8-3.66V7.8a6.8 6.8 0 1 0 5.8 6.7V9.4c1.2.86 2.65 1.35 4.2 1.35V7.6c-2.3 0-4.2-1.6-4.4-3.6H14Z" fill="#fe4a72" fill-opacity=".85"/></svg>';
+const FF_AIM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
+const FF_GUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h13l2-2h3v4h-2l-2 2H9l-2 4H4l1-4H3z"/></svg>';
+const FF_LOC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+
+/* ---------- DATA ---------- */
+const TT_PACKAGES = [
+  { id:'tt-1', cat:'TikTok', name:'Gói 1.000 FL', price:'15K', qty:'1.000 FL', desc:'Gói khởi đầu gọn nhẹ giúp kênh TikTok có nền tảng người theo dõi ban đầu.', eta:'Xử lý nhanh', handle:'@channel.01' },
+  { id:'tt-2', cat:'TikTok', name:'Gói 1.300 FL', price:'20K', qty:'1.300 FL', desc:'Tăng nhẹ số lượng FL, phù hợp kênh cá nhân mới lên xu hướng.', eta:'Xử lý nhanh', handle:'@channel.02' },
+  { id:'tt-3', cat:'TikTok', name:'Gói 4.000 FL', price:'50K', qty:'4.000 FL', desc:'Lựa chọn tiết kiệm cho giai đoạn đẩy mạnh độ tin cậy trang cá nhân.', eta:'Ổn định', handle:'@creator.vn' },
+  { id:'tt-4', cat:'TikTok', name:'Gói 9.000 FL', price:'100K', qty:'9.000 FL', desc:'Gói phổ biến nhất nhờ mức cân đối tốt giữa chi phí và số lượng FL.', eta:'Ưu tiên', handle:'@studio.tiktok', hot:true },
+  { id:'tt-5', cat:'TikTok', name:'Gói 13.000 FL', price:'150K', qty:'13.000 FL', desc:'Phù hợp khi kênh cần bứt tốc nhanh hơn và tăng độ phủ hiển thị.', eta:'Ưu tiên', handle:'@daily.clip' },
+  { id:'tt-6', cat:'TikTok', name:'Gói 18.000 FL', price:'200K', qty:'18.000 FL', desc:'Gói nâng cao dành cho tài khoản hoạt động đều và làm nội dung dài hạn.', eta:'Theo tiến độ', handle:'@minhquan.live' },
+  { id:'tt-7', cat:'TikTok', name:'Gói 50.000 FL', price:'500K', qty:'50.000 FL', desc:'Gói quy mô lớn nhất trong danh mục TikTok hiện có.', eta:'Theo lịch riêng', handle:'@vip.creator' }
+];
+
+const MAKEFILE_AIM = [
+  { id:'aim-1', cat:'MAKE FILE cho iOS FF · AIM', name:'Nhẹ tâm', price:'39K', qty:'iOS FF · AIM', sticker:'TÂM NGẮM', icon:FF_AIM_SVG, desc:'Danh mục Nhẹ tâm cho iOS FF trong nhóm A. AIM.' },
+  { id:'aim-2', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Neck', price:'59K', qty:'iOS FF · AIM', sticker:'NECK LOCK', icon:FF_AIM_SVG, desc:'Danh mục Aim Neck tương ứng vị trí cổ trên mô hình 3D.' },
+  { id:'aim-3', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Body', price:'59K', qty:'iOS FF · AIM', sticker:'BODY TRACK', icon:FF_AIM_SVG, desc:'Danh mục Aim Body tương ứng vùng thân trên mô hình 3D.' },
+  { id:'aim-4', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Drag', price:'59K', qty:'iOS FF · AIM', sticker:'DRAG HS', icon:FF_AIM_SVG, desc:'Danh mục Aim Drag tương ứng thao tác tay/kéo.' },
+  { id:'aim-5', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Head', price:'59K', qty:'iOS FF · AIM', sticker:'HEADSHOT', icon:FF_AIM_SVG, desc:'Danh mục Aim Head tương ứng vị trí đầu trên mô hình 3D.' }
+];
+
+const MAKEFILE_LOC = [
+  { id:'loc-1', cat:'MAKE FILE cho iOS FF · ĐỊNH VỊ', name:'Định vị người', price:'80K', qty:'iOS FF · ĐỊNH VỊ', sticker:'PLAYER ESP', icon:FF_LOC_SVG, desc:'Danh mục Định vị người cho iOS FF trong nhóm B. ĐỊNH VỊ.' },
+  { id:'loc-2', cat:'MAKE FILE cho iOS FF · ĐỊNH VỊ', name:'Định vị súng', price:'80K', qty:'iOS FF · ITEM', sticker:'WEAPON ESP', icon:FF_GUN_SVG, desc:'Danh mục Định vị súng tương ứng vật phẩm cầm tay trên mô hình 3D.' }
+];
+
+const FAQ_DATA = [
+  ['Website có thanh toán tự động không?','Không. Website chỉ hiển thị danh mục dịch vụ rõ ràng. Khi bấm Mua ngay hoặc Liên hệ, bạn sẽ chuyển sang Facebook để trao đổi trực tiếp.'],
+  ['Dịch vụ TikTok gồm những gói nào?','Khu vực TikTok chứa đúng 7 gói buff FL từ 15K (1.000 FL) đến 500K (50.000 FL).'],
+  ['Làm sao tương tác với mô hình người 3D ở phần MAKE FILE cho iOS FF?','Bạn có thể kéo chuột hoặc vuốt để xoay mô hình Maxim 360°, sau đó bấm vào các chấm hotspot (Đầu, Cổ, Nhẹ tâm, Thân, Tay phải, Giày/Item, Toàn thân) để xem đúng tùy chọn dịch vụ.'],
+  ['Liên hệ bằng cách nào?','Nhấn nút LIÊN HỆ trên thanh điều hướng, ở cuối trang hoặc trong hộp thoại mua hàng để mở đúng đường dẫn Facebook chính thức.']
+];
+
+const ALL_ITEMS = [...TT_PACKAGES, ...MAKEFILE_AIM, ...MAKEFILE_LOC];
+const ITEM_MAP = Object.fromEntries(ALL_ITEMS.map(x => [x.id, x]));
+
+/* ---------- SCROLL REVEAL OBSERVER ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+function refreshReveals(scope){
+  const els = $$('.rv, [data-stagger]', scope || serviceApp);
+  els.forEach(el => {
+    el.classList.remove('in');
+    if (reduce) { el.classList.add('in'); return; }
+    io.observe(el);
+  });
+  // Reveal anything already inside viewport immediately
+  requestAnimationFrame(() => {
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.96 && r.bottom > 0) {
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  });
+}
+
+/* ---------- NAVIGATION & SCREEN SWITCH (SEPARATE VIEWS) ---------- */
+const landing = $('#landing'), serviceApp = $('#serviceApp');
+const ttSec = $('#tt'), mkSec = $('#makefile');
+const burger = $('#burger'), mpanel = $('#mpanel');
+let inService = false;
+let currentView = 'tt'; // 'tt' | 'makefile'
+
+function setMenu(open){ burger.setAttribute('aria-expanded', open); mpanel.classList.toggle('open', open); }
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+function setActiveNav(key){ $$('[data-nav]').forEach(el => el.classList.toggle('on', el.dataset.nav === key)); }
+
+function applyView(view){
+  currentView = view;
+  if (view === 'tt') {
+    ttSec.classList.remove('view-hidden');
+    mkSec.classList.add('view-hidden');
+    layout();
+    restartAuto();
+  } else {
+    ttSec.classList.add('view-hidden');
+    mkSec.classList.remove('view-hidden');
+    clearInterval(auto);
+    setTimeout(resizeThree, 40);
+  }
+  refreshReveals(serviceApp);
+}
+
+function showService(targetId){
+  inService = true;
+  landing.classList.add('hidden'); landing.setAttribute('aria-hidden', 'true');
+  serviceApp.classList.add('active'); serviceApp.setAttribute('aria-hidden', 'false');
+  setMenu(false);
+
+  if (targetId === 'tt' || targetId === 'makefile') {
+    applyView(targetId);
+    setActiveNav(targetId);
+    window.scrollTo({ top:0, behavior:'smooth' });
+  } else if (targetId === 'process' || targetId === 'faq') {
+    applyView(currentView);
+    setActiveNav(targetId);
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    }, 120);
+  } else {
+    applyView(currentView);
+    setActiveNav(currentView);
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+}
+
+function showLanding(){
+  inService = false; clearInterval(auto);
+  serviceApp.classList.remove('active'); serviceApp.setAttribute('aria-hidden', 'true');
+  landing.classList.remove('hidden'); landing.setAttribute('aria-hidden', 'false');
+  setMenu(false); setActiveNav('landing');
+  window.scrollTo({ top:0, behavior:'auto' });
+}
+
+$('#enterTtBtn').addEventListener('click', () => showService('tt'));
+$('#enterMkBtn').addEventListener('click', () => showService('makefile'));
+$('#logoBtn').addEventListener('click', e => { e.preventDefault(); showLanding(); });
+$$('[data-nav]').forEach(btn => btn.addEventListener('click', () => {
+  const t = btn.dataset.nav; if (t === 'landing') showLanding(); else showService(t);
+}));
+addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 18), { passive:true });
+
+/* ---------- MATRIX CANVAS (0 & 8) ---------- */
+(function(){
+  const cv = $('#matrix'), ctx = cv.getContext('2d');
+  const chars = ['0', '8'];
+  let w = 0, h = 0, cols = 0, drops = [], fs = 15, last = 0;
+  function size(){
+    const r = cv.parentElement.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fs = w < 600 ? 13 : 15; cols = Math.ceil(w / (fs * 1.9));
+    drops = Array.from({ length: cols }, () => Math.random() * (h / fs));
+    ctx.font = `${fs}px "IBM Plex Mono", monospace`;
+  }
+  function draw(t){
+    requestAnimationFrame(draw);
+    if (inService || t - last < 95) return; last = t;
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.09)'; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < cols; i++) {
+      const x = i * fs * 1.9, y = drops[i] * fs, c = chars[(Math.random() * 2) | 0];
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(241,203,208,0.5)' : 'rgba(195,204,232,0.4)';
+      ctx.fillText(c, x, y);
+      if (y > h && Math.random() > 0.96) drops[i] = 0; else drops[i] += 0.9;
+    }
+  }
+  size();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 200); });
+  if (!reduce) requestAnimationFrame(draw);
+})();
+
+/* ---------- TIKTOK: ROTATING 3D CAROUSEL ---------- */
+const stage = $('#stage'), cdots = $('#cdots'), ccnt = $('#ccnt');
+const N = TT_PACKAGES.length;
+let ci = 3, dragX = 0, dragging = false, moved = false, startX = 0, startT = 0, auto = null, hovering = false;
+
+stage.innerHTML = TT_PACKAGES.map((p, i) => `
+  <div class="slide" data-i="${i}" aria-roledescription="slide" aria-label="${i+1} / ${N}">
+    <article class="scard">
+      <div>
+        <div class="scard-top">
+          <span class="tt-brand">${TT_SVG}<span>TikTok · #0${i+1}</span></span>
+          ${p.hot ? '<span class="hot-badge">Nổi bật</span>' : ''}
+        </div>
+        <div class="scard-sticker">
+          <span class="scard-av">${p.qty.slice(0,2)}</span>
+          <div class="scard-av-info"><b>${p.handle}</b><small>${p.qty}</small></div>
+          <span class="tt-follow-chip">+ Follow</span>
+        </div>
+      </div>
+      <div class="scard-mid">
+        <div class="scard-price">${p.price}</div>
+        <div class="scard-qty">${p.qty}</div>
+        <p class="scard-desc">${p.desc}</p>
+        <div class="scard-meta"><span>TikTok FL</span><span>·</span><span>${p.eta}</span></div>
+      </div>
+      <div class="scard-bot">
+        <button type="button" class="btn btn-rose" data-buy="${p.id}">Mua gói ${p.price}</button>
+      </div>
+    </article>
+  </div>
+`).join('');
+cdots.innerHTML = TT_PACKAGES.map((p, i) => `<button class="cdot" data-go="${i}" aria-label="Đi tới ${p.name}"></button>`).join('');
+const slides = $$('.slide', stage), dotEls = $$('.cdot', cdots);
+
+function layout(){
+  const sw = slides[0].offsetWidth || 300, mob = innerWidth <= 640, step = sw * (mob ? 0.56 : 0.68);
+  slides.forEach((el, i) => {
+    let off = i - ci + dragX; off = ((off + N / 2) % N + N) % N - N / 2;
+    const a = Math.abs(off), ry = Math.max(-62, Math.min(62, -off * (mob ? 34 : 38))), sc = 1 - Math.min(a, 3) * 0.085;
+    el.style.transform = `translateX(-50%) translate3d(${(off * step).toFixed(1)}px,${(a * 10).toFixed(1)}px,${(-a * 155).toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+    el.style.opacity = a > 2.6 ? 0 : (1 - a * 0.28).toFixed(2);
+    el.style.zIndex = 100 - Math.round(a * 10);
+    el.style.filter = a < 0.5 ? 'none' : `brightness(${(1 - Math.min(a, 2.2) * 0.22).toFixed(2)})`;
+    el.style.pointerEvents = a > 2.6 ? 'none' : 'auto';
+    el.classList.toggle('act', a < 0.5);
+    el.setAttribute('aria-hidden', a > 1.6 ? 'true' : 'false');
+  });
+  dotEls.forEach((d, i) => d.classList.toggle('on', i === ci));
+  ccnt.textContent = (ci + 1) + ' / ' + N;
+}
+function go(i){ ci = ((i % N) + N) % N; dragX = 0; layout(); restartAuto(); }
+function restartAuto(){ clearInterval(auto); if (reduce || !inService || currentView !== 'tt' || hovering || dragging) return; auto = setInterval(() => go(ci + 1), 4800); }
+$('#prev').addEventListener('click', () => go(ci - 1));
+$('#next').addEventListener('click', () => go(ci + 1));
+cdots.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+stage.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(ci - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); go(ci + 1); }
+  else if (e.key === 'Enter') openModal(TT_PACKAGES[ci].id);
+});
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('[data-buy]')) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  dragging = true; moved = false; startX = e.clientX; startT = performance.now();
+  stage.classList.add('drag'); clearInterval(auto);
+});
+addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX; if (Math.abs(dx) > 6) moved = true;
+  dragX = dx / (slides[0].offsetWidth * (innerWidth <= 640 ? 0.56 : 0.68)); layout();
+});
+function endDrag(){
+  if (!dragging) return; dragging = false; stage.classList.remove('drag');
+  const dt = Math.max(1, performance.now() - startT), shift = -dragX;
+  let n = Math.round(shift); if (n === 0 && Math.abs(shift) > 0.12 && dt < 350) n = Math.sign(shift);
+  ci = ((ci + n) % N + N) % N; dragX = 0; layout(); restartAuto();
+  if (moved) setTimeout(() => { moved = false; }, 60);
+}
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+stage.addEventListener('click', e => {
+  const buy = e.target.closest('[data-buy]'); if (buy) { openModal(buy.dataset.buy); return; }
+  if (moved) return; const s = e.target.closest('.slide'); if (!s) return;
+  const i = +s.dataset.i; if (i === ci) openModal(TT_PACKAGES[i].id); else go(i);
+});
+stage.addEventListener('pointerenter', () => { hovering = true; clearInterval(auto); });
+stage.addEventListener('pointerleave', () => { hovering = false; restartAuto(); });
+let rzt; addEventListener('resize', () => { clearTimeout(rzt); rzt = setTimeout(() => { layout(); resizeThree(); }, 90); });
+layout();
+
+/* ---------- MAKE FILE CARDS ---------- */
+function renderCard(item){
+  return `
+    <article class="gcard">
+      <div>
+        <div class="gcard-top">
+          <span class="ff-sticker">${item.icon}<span>${item.qty}</span></span>
+          <span class="ff-badge-mini">${item.sticker}</span>
+        </div>
+        <h4 class="gcard-name">${item.name}</h4>
+        <p class="gcard-desc">${item.desc}</p>
+      </div>
+      <div class="gcard-foot">
+        <span class="gcard-price">${item.price}</span>
+        <button type="button" class="btn btn-line" data-buy="${item.id}">Mua ngay</button>
+      </div>
+    </article>
+  `;
+}
+$('#aimGrid').innerHTML = MAKEFILE_AIM.map(renderCard).join('');
+$('#locGrid').innerHTML = MAKEFILE_LOC.map(renderCard).join('');
+$('#makefile').addEventListener('click', e => {
+  const b = e.target.closest('[data-buy]'); if (b) openModal(b.dataset.buy);
+});
+
+/* ---------- THREE.JS 3D MAXIM VIEWER + HOTSPOTS ---------- */
+const PARTS = [
+  { id:'aim-5', label:'Đầu', pos:[0, 1.82, 0.16] },
+  { id:'aim-2', label:'Cổ', pos:[0, 1.61, 0.10] },
+  { id:'aim-1', label:'Nhẹ tâm', pos:[0, 1.38, 0.24] },
+  { id:'aim-3', label:'Thân', pos:[0, 1.18, 0.18] },
+  { id:'aim-4', label:'Tay phải (Drag)', pos:[0.29, 1.05, 0.06] },
+  { id:'loc-2', label:'Giày / Item', pos:[0.10, 0.08, 0.15] },
+  { id:'loc-1', label:'Toàn thân', pos:[-0.10, 0.56, 0.09] }
+];
+let activePartId = 'aim-5';
+
+function renderPartPanel(){
+  const item = ITEM_MAP[activePartId];
+  $('#hudPart').textContent = 'Đang chọn: ' + item.name;
+  $('#partPills').innerHTML = PARTS.map(pt =>
+    `<button type="button" class="part-pill${pt.id === activePartId ? ' on' : ''}" data-part="${pt.id}">${pt.label}</button>`
+  ).join('');
+  $('#panelDetail').innerHTML = `
+    <span class="ff-sticker" style="margin-bottom:10px">${item.icon}<span>${item.cat}</span></span>
+    <div class="pd-price">${item.price}</div>
+    <h4>${item.name}</h4>
+    <p>${item.desc}</p>
+  `;
+  $('#panelBuyBtn').textContent = `Mua ${item.name} · ${item.price}`;
+  $('#panelBuyBtn').onclick = () => openModal(item.id);
+  $$('.hs').forEach(el => el.classList.toggle('on', el.dataset.part === activePartId));
+}
+$('#partPills').addEventListener('click', e => {
+  const b = e.target.closest('[data-part]'); if (b) { activePartId = b.dataset.part; renderPartPanel(); }
+});
+
+const hsWrap = $('#hotspots');
+hsWrap.innerHTML = PARTS.map(pt =>
+  `<button type="button" class="hs${pt.id === activePartId ? ' on' : ''}" data-part="${pt.id}" aria-label="Chọn ${pt.label}"><span>${pt.label}</span></button>`
+).join('');
+hsWrap.addEventListener('click', e => {
+  const b = e.target.closest('[data-part]'); if (b) { activePartId = b.dataset.part; renderPartPanel(); }
+});
+const hsEls = $$('.hs', hsWrap);
+
+function buildMaximCharacter(){
+  const group = new THREE.Group();
+  const matSkin = new THREE.MeshStandardMaterial({ color: 0xe3b59b, roughness: 0.5 });
+  const matHair = new THREE.MeshStandardMaterial({ color: 0x5d748a, roughness: 0.65 });
+  const matCap = new THREE.MeshStandardMaterial({ color: 0x18191c, roughness: 0.75 });
+  const matJacket = new THREE.MeshStandardMaterial({ color: 0x4b6274, roughness: 0.6 });
+  const matHoodie = new THREE.MeshStandardMaterial({ color: 0xc2232b, roughness: 0.8 });
+  const matWhitePrint = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.7 });
+  const matJeans = new THREE.MeshStandardMaterial({ color: 0x6f5640, roughness: 0.85 });
+  const matRip = new THREE.MeshStandardMaterial({ color: 0xd6a58a, roughness: 0.6 });
+  const matGlove = new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.7 });
+  const matSole = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+  const matEye = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2 });
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.14, 16), matSkin);
+  neck.position.y = 1.62;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.155, 24, 24), matSkin);
+  head.position.y = 1.76;
+
+  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.015, 12, 12), matEye);
+  eyeL.position.set(-0.052, 1.76, 0.142);
+  const eyeR = eyeL.clone();
+  eyeR.position.x = 0.052;
+
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.166, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), matHair);
+  hair.position.set(0, 1.78, 0.015);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.46), matCap);
+  cap.position.set(0, 1.81, -0.01);
+  const capBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.015, 16, 1, false, 0, Math.PI), matCap);
+  capBrim.position.set(0, 1.78, -0.15);
+  capBrim.rotation.x = 0.2;
+
+  const hoodCollar = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.045, 12, 24), matHoodie);
+  hoodCollar.position.set(0, 1.58, -0.02);
+  hoodCollar.rotation.x = Math.PI / 2.3;
+
+  const hoodieTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.165, 0.56, 20), matHoodie);
+  hoodieTorso.position.y = 1.30;
+  const chestPrint = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.16), matWhitePrint);
+  chestPrint.position.set(0, 1.36, 0.178);
+
+  const jacketL = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.51, 0.25), matJacket);
+  jacketL.position.set(-0.135, 1.32, 0.01);
+  const jacketR = jacketL.clone();
+  jacketR.position.x = 0.135;
+  const jacketBack = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.51, 0.08), matJacket);
+  jacketBack.position.set(0, 1.32, -0.11);
+
+  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.052, 0.48, 16), matJacket);
+  armL.position.set(-0.26, 1.31, 0);
+  armL.rotation.z = 0.15;
+  const armR = armL.clone();
+  armR.position.x = 0.26;
+  armR.rotation.z = -0.15;
+
+  const gloveL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.11, 0.085), matGlove);
+  gloveL.position.set(-0.30, 1.03, 0.01);
+  const gloveR = gloveL.clone();
+  gloveR.position.x = 0.30;
+
+  const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.16, 0.16, 18), matJeans);
+  pelvis.position.y = 0.96;
+
+  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.065, 0.82, 16), matJeans);
+  legL.position.set(-0.10, 0.50, 0);
+  const legR = legL.clone();
+  legR.position.x = 0.10;
+
+  const ripR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.05, 0.02), matRip);
+  ripR.position.set(0.10, 0.53, 0.072);
+  const ripL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.04, 0.02), matRip);
+  ripL.position.set(-0.10, 0.64, 0.075);
+
+  const shoeUpperL = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.09, 0.25), matGlove);
+  shoeUpperL.position.set(-0.10, 0.07, 0.035);
+  const shoeTipL = new THREE.Mesh(new THREE.BoxGeometry(0.126, 0.06, 0.09), matHoodie);
+  shoeTipL.position.set(-0.10, 0.055, 0.12);
+  const shoeSoleL = new THREE.Mesh(new THREE.BoxGeometry(0.132, 0.03, 0.265), matSole);
+  shoeSoleL.position.set(-0.10, 0.015, 0.035);
+
+  const shoeUpperR = shoeUpperL.clone();
+  shoeUpperR.position.x = 0.10;
+  const shoeTipR = shoeTipL.clone();
+  shoeTipR.position.x = 0.10;
+  const shoeSoleR = shoeSoleL.clone();
+  shoeSoleR.position.x = 0.10;
+
+  group.add(
+    neck, head, eyeL, eyeR, hair, cap, capBrim, hoodCollar,
+    hoodieTorso, chestPrint, jacketL, jacketR, jacketBack,
+    armL, armR, gloveL, gloveR,
+    pelvis, legL, legR, ripR, ripL,
+    shoeUpperL, shoeTipL, shoeSoleL, shoeUpperR, shoeTipR, shoeSoleR
+  );
+  return group;
+}
+
+let renderer, scene, camera, humanGroup, targetRotY = 0, curRotY = 0, isDragging3D = false, lastX3D = 0;
+const canvasCard = $('#canvasCard'), humanCanvas = $('#humanCanvas');
+const threeClock = new THREE.Clock();
+
+function initThree(){
+  if (typeof THREE === 'undefined') { renderPartPanel(); return; }
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 1.35, 3.2);
+
+  renderer = new THREE.WebGLRenderer({ canvas: humanCanvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+  keyLight.position.set(2.5, 4, 3);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+  rimLight.position.set(-2.5, 2.5, -2.5);
+  scene.add(rimLight);
+
+  const pedestal = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.65, 0.72, 0.06, 36),
+    new THREE.MeshStandardMaterial({ color: 0x161b28, metalness: 0.6, roughness: 0.3 })
+  );
+  pedestal.position.y = -0.03;
+  scene.add(pedestal);
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.66, 0.69, 48),
+    new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.005;
+  scene.add(ring);
+
+  humanGroup = buildMaximCharacter();
+  scene.add(humanGroup);
+
+  humanCanvas.addEventListener('pointerdown', e => { isDragging3D = true; lastX3D = e.clientX; });
+  addEventListener('pointermove', e => {
+    if (!isDragging3D) return;
+    targetRotY += (e.clientX - lastX3D) * 0.012;
+    lastX3D = e.clientX;
+  });
+  addEventListener('pointerup', () => { isDragging3D = false; });
+
+  resizeThree();
+  renderPartPanel();
+  animateThree();
+}
+
+function resizeThree(){
+  if (!renderer || !canvasCard || currentView !== 'makefile') return;
+  const w = canvasCard.clientWidth || 400, h = canvasCard.clientHeight || 400;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+
+function animateThree(){
+  requestAnimationFrame(animateThree);
+  if (!inService || currentView !== 'makefile' || !renderer) return;
+  const t = threeClock.getElapsedTime();
+  if (!isDragging3D && !reduce) targetRotY += 0.007;
+  curRotY += (targetRotY - curRotY) * 0.12;
+  humanGroup.rotation.y = curRotY;
+  humanGroup.position.y = Math.sin(t * 2.2) * 0.012;
+  humanGroup.updateMatrixWorld();
+  renderer.render(scene, camera);
+
+  // Project 3D hotspot anchors to 2D screen coordinates
+  const w = canvasCard.clientWidth, h = canvasCard.clientHeight;
+  PARTS.forEach((pt, idx) => {
+    const v = new THREE.Vector3(pt.pos[0], pt.pos[1], pt.pos[2]);
+    v.applyMatrix4(humanGroup.matrixWorld);
+    v.project(camera);
+    const x = (v.x * 0.5 + 0.5) * w;
+    const y = (-v.y * 0.5 + 0.5) * h;
+    hsEls[idx].style.left = x.toFixed(1) + 'px';
+    hsEls[idx].style.top = y.toFixed(1) + 'px';
+    hsEls[idx].style.opacity = v.z > 1 ? '0' : '1';
+  });
+}
+initThree();
+
+/* ---------- FAQ ---------- */
+const faqEl = $('#faqList');
+faqEl.innerHTML = FAQ_DATA.map(([q, a], i) => `
+  <div class="qa${i === 0 ? ' open' : ''}">
+    <button class="q" aria-expanded="${i === 0}">${q}<span class="pm" aria-hidden="true"></span></button>
+    <div class="a"><div><p>${a}</p></div></div>
+  </div>
+`).join('');
+faqEl.addEventListener('click', e => {
+  const b = e.target.closest('.q'); if (!b) return;
+  const qa = b.closest('.qa'), open = !qa.classList.contains('open');
+  $$('.qa', faqEl).forEach(x => { x.classList.remove('open'); $('.q', x).setAttribute('aria-expanded', 'false'); });
+  if (open) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+});
+
+/* ---------- PURCHASE MODAL ---------- */
+const veil = $('#veil');
+let lastFocus = null;
+function openModal(id){
+  const item = ITEM_MAP[id]; if (!item) return;
+  lastFocus = document.activeElement;
+  $('#mCat').textContent = item.cat;
+  $('#mTitle').textContent = item.name;
+  $('#mPrice').textContent = item.price;
+  $('#mQty').textContent = item.qty;
+  $('#mDesc').textContent = item.desc + ' Vui lòng chuyển sang Facebook để trao đổi và xác nhận.';
+  $('#mConfirm').href = FB_URL;
+  veil.classList.add('open'); veil.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lock'); clearInterval(auto);
+  setTimeout(() => $('#mclose').focus(), 40);
+}
+function closeModal(){
+  veil.classList.remove('open'); veil.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('lock'); restartAuto();
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+}
+$('#mclose').addEventListener('click', closeModal);
+$('#mCancel').addEventListener('click', closeModal);
+veil.addEventListener('click', e => { if (e.target === veil) closeModal(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (veil.classList.contains('open')) closeModal(); else setMenu(false); }
+});
+
+refreshReveals(serviceApp);
+})();
+</script>
+</body>
+</html>
