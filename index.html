@@ -705,6 +705,7 @@ footer{
       Shop Minh Quân không thu thập hay lưu trữ bất kỳ thông tin cá nhân nào của bạn trên website này. Khi có nhu cầu sử dụng dịch vụ, bạn sẽ chủ động truy cập và liên hệ trực tiếp với tôi qua Facebook hoặc Zalo : 0337833219 để được tư vấn cụ thể.
     </p>
     <div class="modal-actions">
+      <button type="button" class="btn btn-line" id="policyNeverShow">Không hiện lại</button>
       <button type="button" class="btn btn-rose" id="policyAccept">Đã hiểu &amp; tiếp tục</button>
     </div>
   </div>
@@ -1025,15 +1026,28 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FB_URL = 'https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr';
 
-/* ---------- POLICY POPUP ON ENTRY ---------- */
+/* ---------- POLICY POPUP ON ENTRY (LOCALSTORAGE) ---------- */
+const POLICY_STORAGE_KEY = 'mq_policy_hidden_v1';
 const policyVeil = $('#policyVeil');
-document.body.classList.add('lock');
-function closePolicy(){
+let policyHidden = false;
+try { policyHidden = localStorage.getItem(POLICY_STORAGE_KEY) === '1'; } catch (_) {}
+
+function closePolicy(saveNeverShow){
+  if (saveNeverShow) {
+    try { localStorage.setItem(POLICY_STORAGE_KEY, '1'); } catch (_) {}
+  }
   policyVeil.classList.remove('open');
   policyVeil.setAttribute('aria-hidden', 'true');
   if (!$('#veil').classList.contains('open')) document.body.classList.remove('lock');
 }
-$('#policyAccept').addEventListener('click', closePolicy);
+
+if (policyHidden) {
+  closePolicy(false);
+} else {
+  document.body.classList.add('lock');
+}
+$('#policyNeverShow').addEventListener('click', () => closePolicy(true));
+$('#policyAccept').addEventListener('click', () => closePolicy(false));
 
 /* ---------- SVG ICONS ---------- */
 const TT_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M15 3v10.2a3.8 3.8 0 1 1-2.8-3.66V6.8a6.8 6.8 0 1 0 5.8 6.7V8.4c1.2.86 2.65 1.35 4.2 1.35V6.6c-2.3 0-4.2-1.6-4.4-3.6H15Z" fill="#69e3e8"/><path d="M14 4v10.2a3.8 3.8 0 1 1-2.8-3.66V7.8a6.8 6.8 0 1 0 5.8 6.7V9.4c1.2.86 2.65 1.35 4.2 1.35V7.6c-2.3 0-4.2-1.6-4.4-3.6H14Z" fill="#fe4a72" fill-opacity=".85"/></svg>';
@@ -1580,7 +1594,7 @@ veil.addEventListener('click', e => { if (e.target === veil) closeModal(); });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (veil.classList.contains('open')) closeModal();
-    else if (policyVeil.classList.contains('open')) closePolicy();
+    else if (policyVeil.classList.contains('open')) closePolicy(false);
     else setMenu(false);
   }
 });
