@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#090708" />
-<meta name="description" content="Shop Minh Quân — Dịch vụ TikTok & MAKE FILE cho iOS FF với giao diện cinematic 3D tương tác." />
+<meta name="description" content="Shop Minh Quân — Dịch vụ TikTok và MAKE FILE cho iOS FF. Liên hệ trực tiếp qua Facebook hoặc SĐT 0337833219." />
 <title>Shop Minh Quân — Dịch Vụ TikTok &amp; MAKE FILE cho iOS FF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -101,7 +101,7 @@ svg{display:block;max-width:100%}
 /* ============ PILL NAVBAR ============ */
 .nav-shell{
   position:fixed;top:16px;left:50%;z-index:60;
-  width:min(1020px,calc(100% - 32px));
+  width:min(1080px,calc(100% - 32px));
   transform:translate(-50%,0);
   transition:transform .5s var(--ease);
 }
@@ -133,6 +133,17 @@ svg{display:block;max-width:100%}
 .links button:hover{background:#f4ecef;color:#171319}
 .links button.on{background:#efe5ea;color:#171319}
 .spacer{flex:1}
+.nav-actions{display:flex;align-items:center;gap:6px}
+.tel-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  height:46px;padding:0 16px;border-radius:999px;
+  background:#f1e9ed;color:#171319;
+  font:700 12.5px var(--font-mono);letter-spacing:.02em;
+  transition:transform .3s var(--ease),background .3s;
+  white-space:nowrap;
+}
+.tel-btn:hover{background:#e5d8df;transform:translateY(-2px)}
+.tel-btn svg{width:15px;height:15px;flex:none}
 .fb-btn{
   display:inline-flex;align-items:center;gap:8px;
   height:46px;padding:0 20px;border-radius:999px;
@@ -253,8 +264,8 @@ svg{display:block;max-width:100%}
 }
 @keyframes rise{to{transform:none}}
 .landing-sub{
-  max-width:580px;margin:24px auto 0;
-  color:rgba(255,255,255,.88);font-size:clamp(14px,1.45vw,17px);line-height:1.75;
+  max-width:600px;margin:24px auto 0;
+  color:rgba(255,255,255,.9);font-size:clamp(14px,1.45vw,17px);line-height:1.75;
   opacity:0;transform:translateY(18px);animation:fadeUp .9s var(--ease) .45s forwards;
 }
 @keyframes fadeUp{to{opacity:1;transform:none}}
@@ -604,6 +615,7 @@ footer{
 }
 .foot-cta h3{font:700 clamp(22px,3vw,30px)/1.15 var(--font-display);letter-spacing:-.03em}
 .foot-cta p{color:var(--muted);font-size:13.5px;margin-top:6px}
+.foot-btns{display:flex;gap:10px;flex-wrap:wrap}
 .foot-bottom{
   margin-top:28px;display:flex;align-items:center;justify-content:space-between;
   gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim);
@@ -617,7 +629,7 @@ footer{
 }
 .veil.open{opacity:1;visibility:visible;backdrop-filter:blur(12px)}
 .modal{
-  position:relative;width:min(470px,100%);padding:30px;border-radius:28px;
+  position:relative;width:min(490px,100%);padding:30px;border-radius:28px;
   border:1px solid var(--line-strong);
   background:linear-gradient(155deg,#24171e,#100b0e 75%);
   box-shadow:0 36px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.16);
@@ -642,7 +654,7 @@ footer{
 .modal-qty{font:600 14px var(--font-mono);color:var(--text)}
 .modal-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:24px}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
-.modal-actions .btn{flex:1;min-width:140px;padding:13px 18px;font-size:12px}
+.modal-actions .btn{flex:1;min-width:140px;padding:13px 16px;font-size:12px}
 
 /* ============ RESPONSIVE ============ */
 @media(max-width:1024px){
@@ -651,6 +663,8 @@ footer{
   .bento-aim,.hl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .faq-wrap{grid-template-columns:1fr;gap:26px}
+  .tel-btn span{display:none}
+  .tel-btn{width:46px;padding:0;justify-content:center}
 }
 @media(max-width:860px){
   .links{display:none}
@@ -665,7 +679,7 @@ footer{
   .fb-btn span{display:none}
   .fb-btn{width:46px;padding:0;justify-content:center}
   .foot-cta{padding:24px 20px}
-  .foot-cta .btn{width:100%}
+  .foot-btns,.foot-cta .btn{width:100%}
   .hs span{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -706,10 +720,16 @@ footer{
 
     <div class="spacer"></div>
 
-    <a class="fb-btn" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ qua Facebook">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
-      <span>LIÊN HỆ</span>
-    </a>
+    <div class="nav-actions">
+      <a class="tel-btn" href="tel:0337833219" aria-label="Gọi số điện thoại 0337833219">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <span>0337833219</span>
+      </a>
+      <a class="fb-btn" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ qua Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+        <span>LIÊN HỆ</span>
+      </a>
+    </div>
 
     <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="mpanel"><span></span></button>
   </div>
@@ -721,6 +741,7 @@ footer{
       <button type="button" data-nav="makefile">MAKE FILE cho iOS FF</button>
       <button type="button" data-nav="process">Quy trình</button>
       <button type="button" data-nav="faq">FAQ</button>
+      <a href="tel:0337833219">Gọi SĐT: 0337833219</a>
       <a href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Liên hệ Facebook</a>
     </nav>
   </div>
@@ -759,7 +780,7 @@ footer{
       <span class="ln"><span style="--i:0">Không gian dịch vụ</span></span>
       <span class="ln"><span style="--i:1"><em>tối giản &amp; gọn gàng</em></span></span>
     </h1>
-    <p class="landing-sub">Danh mục TikTok và MAKE FILE cho iOS FF tích hợp mô hình Maxim 3D tương tác, sticker theo chủ đề và liên hệ trực tiếp qua Facebook.</p>
+    <p class="landing-sub">Danh mục dịch vụ TikTok và MAKE FILE cho iOS FF — xem bảng giá rõ ràng, liên hệ trực tiếp qua Facebook hoặc số điện thoại 0337833219.</p>
     <div class="landing-cta">
       <button type="button" class="btn btn-white" id="enterTtBtn">
         <span>Dịch vụ TikTok</span>
@@ -774,8 +795,8 @@ footer{
 
   <div class="landing-foot">
     <span>TikTok · 7 gói</span>
-    <span>MAKE FILE cho iOS FF · 3D</span>
-    <span>Hỗ trợ qua Facebook</span>
+    <span>MAKE FILE cho iOS FF</span>
+    <span>SĐT: 0337833219</span>
   </div>
 </section>
 
@@ -793,7 +814,7 @@ footer{
           <p class="sec-note">Các gói buff FL cho kênh TikTok. Kéo chuột, vuốt trên điện thoại hoặc dùng phím ← → để xoay giữa 7 gói.</p>
         </div>
 
-        <div class="tt-strip rv" data-stagger aria-label="Sticker chủ đề TikTok">
+        <div class="tt-strip rv" data-stagger aria-label="Thông tin TikTok">
           <span class="tt-pill"><svg viewBox="0 0 24 24" fill="none"><path d="M15 3v10.2a3.8 3.8 0 1 1-2.8-3.66V6.8a6.8 6.8 0 1 0 5.8 6.7V8.4c1.2.86 2.65 1.35 4.2 1.35V6.6c-2.3 0-4.2-1.6-4.4-3.6H15Z" fill="#69e3e8"/><path d="M14 4v10.2a3.8 3.8 0 1 1-2.8-3.66V7.8a6.8 6.8 0 1 0 5.8 6.7V9.4c1.2.86 2.65 1.35 4.2 1.35V7.6c-2.3 0-4.2-1.6-4.4-3.6H14Z" fill="#fe4a72" fill-opacity=".85"/></svg>TikTok FL</span>
           <span class="tt-pill"><span class="plus-dot">+</span>Nút Follow</span>
           <span class="tt-pill"><svg viewBox="0 0 24 24" fill="#fe4a72"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.4 5c2.2 0 3.7 1.2 4.6 2.6C11.9 6.2 13.4 5 15.6 5c4 0 5.9 4.2 3.9 7.5C19 16.5 12 21 12 21Z"/></svg>Tăng tương tác</span>
@@ -815,14 +836,14 @@ footer{
       <div class="wrap">
         <div class="sec-head rv">
           <div>
-            <p class="kicker">Dịch vụ · Free Fire · Three.js 3D Interactive</p>
+            <p class="kicker">Dịch vụ · MAKE FILE cho iOS FF</p>
             <h2 id="mkTitle">MAKE FILE cho iOS FF</h2>
           </div>
-          <p class="sec-note">Kéo để xoay mô hình 3D Maxim, bấm vào các chấm hotspot trên từng bộ phận để xem dịch vụ tương ứng cho iOS FF.</p>
+          <p class="sec-note">Kéo để xoay mô hình 3D, bấm vào các chấm hotspot trên từng bộ phận để xem dịch vụ tương ứng cho iOS FF.</p>
         </div>
 
-        <!-- Free Fire Sticker Strip -->
-        <div class="ff-strip rv" data-stagger aria-label="Sticker Free Fire">
+        <!-- Free Fire Tag Strip -->
+        <div class="ff-strip rv" data-stagger aria-label="Danh mục Free Fire">
           <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></svg>BOOYAH <span class="ff-tag">iOS FF</span></span>
           <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#f1cbd0" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>AIM LOCK</span>
           <span class="ff-pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fe4a72" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>DRAG HS</span>
@@ -835,10 +856,10 @@ footer{
         <div class="viewer-wrap rv" data-stagger>
           <div class="canvas-card" id="canvasCard">
             <div class="viewer-hud">
-              <span class="hud-chip">3D MAXIM · Kéo để xoay</span>
+              <span class="hud-chip">3D · Kéo để xoay</span>
               <span class="hud-chip" id="hudPart">Đang chọn: Aim Head</span>
             </div>
-            <canvas id="humanCanvas" aria-label="Mô hình 3D Maxim tương tác"></canvas>
+            <canvas id="humanCanvas" aria-label="Mô hình 3D tương tác"></canvas>
             <div class="hotspots" id="hotspots"></div>
           </div>
 
@@ -883,12 +904,12 @@ footer{
             <p class="kicker">Quy trình làm việc</p>
             <h2 id="procTitle">4 bước đơn giản</h2>
           </div>
-          <p class="sec-note">Toàn bộ bước trao đổi và xác nhận đều thực hiện trực tiếp qua Facebook để rõ ràng nhất.</p>
+          <p class="sec-note">Toàn bộ bước trao đổi và xác nhận đều thực hiện trực tiếp qua Facebook hoặc số điện thoại 0337833219.</p>
         </div>
         <div class="steps-grid rv" data-stagger>
           <article class="step-card"><div class="step-num">BƯỚC 01</div><h3>Chọn gói dịch vụ</h3><p>Xem thông tin chi tiết ở khu vực TikTok hoặc MAKE FILE cho iOS FF và bấm chọn mục phù hợp.</p></article>
           <article class="step-card"><div class="step-num">BƯỚC 02</div><h3>Mở bảng xác nhận</h3><p>Kiểm tra lại đúng tên gói, số lượng FL hoặc phân nhóm AIM / ĐỊNH VỊ cùng mức giá niêm yết.</p></article>
-          <article class="step-card"><div class="step-num">BƯỚC 03</div><h3>Nhắn tin Facebook</h3><p>Chuyển thẳng tới trang Facebook chính thức để gửi yêu cầu và trao đổi cụ thể.</p></article>
+          <article class="step-card"><div class="step-num">BƯỚC 03</div><h3>Liên hệ chốt đơn</h3><p>Chọn nhắn tin qua Facebook hoặc gọi trực tiếp số điện thoại 0337833219 để gửi yêu cầu.</p></article>
           <article class="step-card"><div class="step-num">BƯỚC 04</div><h3>Hoàn tất &amp; hỗ trợ</h3><p>Nhận phản hồi, hướng dẫn và hỗ trợ theo đúng gói đã thống nhất trong cuộc trò chuyện.</p></article>
         </div>
       </div>
@@ -905,12 +926,12 @@ footer{
         <article class="hl-card">
           <span class="hl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
           <h3>Phản hồi trực tiếp</h3>
-          <p>Mọi yêu cầu được trao đổi thẳng qua Facebook, dễ theo dõi và hỏi đáp trước khi chốt.</p>
+          <p>Mọi yêu cầu được trao đổi thẳng qua Facebook hoặc SĐT 0337833219, dễ theo dõi trước khi chốt.</p>
         </article>
         <article class="hl-card">
           <span class="hl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 17 10 11l4 4 6-6"/><path d="M14 9h6v6"/></svg></span>
           <h3>Tối ưu đa thiết bị</h3>
-          <p>Carousel 3D và mô hình người đều hỗ trợ cảm ứng, chuột và bàn phím mượt mà.</p>
+          <p>Xem bảng giá TikTok và MAKE FILE cho iOS FF mượt mà trên cả điện thoại lẫn máy tính.</p>
         </article>
       </div>
     </section>
@@ -921,7 +942,7 @@ footer{
         <div class="rv">
           <p class="kicker">Câu hỏi thường gặp</p>
           <h2 id="faqTitle">Giải đáp nhanh</h2>
-          <p class="sec-note" style="margin-top:12px">Các thông tin phổ biến trước khi bạn nhắn tin qua Facebook.</p>
+          <p class="sec-note" style="margin-top:12px">Các thông tin phổ biến trước khi bạn liên hệ qua Facebook hoặc số điện thoại 0337833219.</p>
         </div>
         <div class="faq rv" id="faqList" data-stagger></div>
       </div>
@@ -933,16 +954,22 @@ footer{
       <div class="foot-cta rv">
         <div>
           <h3>Cần tư vấn hoặc xác nhận đơn?</h3>
-          <p>Nhấn để mở trang Facebook và trao đổi trực tiếp.</p>
+          <p>Liên hệ trực tiếp qua Facebook hoặc gọi số điện thoại 0337833219.</p>
         </div>
-        <a class="btn btn-white" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
-          <span>Liên hệ Facebook</span>
-        </a>
+        <div class="foot-btns">
+          <a class="btn btn-line" href="tel:0337833219">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span>0337833219</span>
+          </a>
+          <a class="btn btn-white" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+            <span>Liên hệ Facebook</span>
+          </a>
+        </div>
       </div>
       <div class="foot-bottom rv">
         <span>© 2026 Shop Minh Quân</span>
-        <span>Giao diện danh mục &amp; mô hình 3D minh họa — liên hệ trực tiếp qua Facebook.</span>
+        <span>Liên hệ: Facebook hoặc SĐT 0337833219</span>
       </div>
     </div>
   </footer>
@@ -962,9 +989,12 @@ footer{
     </div>
     <p class="modal-desc" id="mDesc"></p>
     <div class="modal-actions">
-      <button type="button" class="btn btn-line" id="mCancel">Đóng</button>
+      <a class="btn btn-line" href="tel:0337833219">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <span>Gọi 0337833219</span>
+      </a>
       <a class="btn btn-rose" id="mConfirm" href="https://www.facebook.com/share/1ATpg5E6d1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-        <span>Tiếp tục liên hệ</span>
+        <span>Facebook</span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -998,22 +1028,22 @@ const TT_PACKAGES = [
 
 const MAKEFILE_AIM = [
   { id:'aim-1', cat:'MAKE FILE cho iOS FF · AIM', name:'Nhẹ tâm', price:'39K', qty:'iOS FF · AIM', sticker:'TÂM NGẮM', icon:FF_AIM_SVG, desc:'Danh mục Nhẹ tâm cho iOS FF trong nhóm A. AIM.' },
-  { id:'aim-2', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Neck', price:'59K', qty:'iOS FF · AIM', sticker:'NECK LOCK', icon:FF_AIM_SVG, desc:'Danh mục Aim Neck tương ứng vị trí cổ trên mô hình 3D.' },
-  { id:'aim-3', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Body', price:'59K', qty:'iOS FF · AIM', sticker:'BODY TRACK', icon:FF_AIM_SVG, desc:'Danh mục Aim Body tương ứng vùng thân trên mô hình 3D.' },
+  { id:'aim-2', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Neck', price:'59K', qty:'iOS FF · AIM', sticker:'NECK LOCK', icon:FF_AIM_SVG, desc:'Danh mục Aim Neck tương ứng vị trí cổ.' },
+  { id:'aim-3', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Body', price:'59K', qty:'iOS FF · AIM', sticker:'BODY TRACK', icon:FF_AIM_SVG, desc:'Danh mục Aim Body tương ứng vùng thân.' },
   { id:'aim-4', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Drag', price:'59K', qty:'iOS FF · AIM', sticker:'DRAG HS', icon:FF_AIM_SVG, desc:'Danh mục Aim Drag tương ứng thao tác tay/kéo.' },
-  { id:'aim-5', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Head', price:'59K', qty:'iOS FF · AIM', sticker:'HEADSHOT', icon:FF_AIM_SVG, desc:'Danh mục Aim Head tương ứng vị trí đầu trên mô hình 3D.' }
+  { id:'aim-5', cat:'MAKE FILE cho iOS FF · AIM', name:'Aim Head', price:'59K', qty:'iOS FF · AIM', sticker:'HEADSHOT', icon:FF_AIM_SVG, desc:'Danh mục Aim Head tương ứng vị trí đầu.' }
 ];
 
 const MAKEFILE_LOC = [
   { id:'loc-1', cat:'MAKE FILE cho iOS FF · ĐỊNH VỊ', name:'Định vị người', price:'80K', qty:'iOS FF · ĐỊNH VỊ', sticker:'PLAYER ESP', icon:FF_LOC_SVG, desc:'Danh mục Định vị người cho iOS FF trong nhóm B. ĐỊNH VỊ.' },
-  { id:'loc-2', cat:'MAKE FILE cho iOS FF · ĐỊNH VỊ', name:'Định vị súng', price:'80K', qty:'iOS FF · ITEM', sticker:'WEAPON ESP', icon:FF_GUN_SVG, desc:'Danh mục Định vị súng tương ứng vật phẩm cầm tay trên mô hình 3D.' }
+  { id:'loc-2', cat:'MAKE FILE cho iOS FF · ĐỊNH VỊ', name:'Định vị súng', price:'80K', qty:'iOS FF · ITEM', sticker:'WEAPON ESP', icon:FF_GUN_SVG, desc:'Danh mục Định vị súng tương ứng vật phẩm cầm tay.' }
 ];
 
 const FAQ_DATA = [
-  ['Website có thanh toán tự động không?','Không. Website chỉ hiển thị danh mục dịch vụ rõ ràng. Khi bấm Mua ngay hoặc Liên hệ, bạn sẽ chuyển sang Facebook để trao đổi trực tiếp.'],
+  ['Website có thanh toán tự động không?','Không. Website chỉ hiển thị danh mục dịch vụ rõ ràng. Khi bấm Mua ngay hoặc Liên hệ, bạn sẽ chuyển sang Facebook hoặc gọi SĐT 0337833219 để trao đổi trực tiếp.'],
   ['Dịch vụ TikTok gồm những gói nào?','Khu vực TikTok chứa đúng 7 gói buff FL từ 15K (1.000 FL) đến 500K (50.000 FL).'],
-  ['Làm sao tương tác với mô hình người 3D ở phần MAKE FILE cho iOS FF?','Bạn có thể kéo chuột hoặc vuốt để xoay mô hình Maxim 360°, sau đó bấm vào các chấm hotspot (Đầu, Cổ, Nhẹ tâm, Thân, Tay phải, Giày/Item, Toàn thân) để xem đúng tùy chọn dịch vụ.'],
-  ['Liên hệ bằng cách nào?','Nhấn nút LIÊN HỆ trên thanh điều hướng, ở cuối trang hoặc trong hộp thoại mua hàng để mở đúng đường dẫn Facebook chính thức.']
+  ['MAKE FILE cho iOS FF có những mục nào?','Gồm nhóm A. AIM (Nhẹ tâm 39K, Aim Neck/Body/Drag/Head 59K) và nhóm B. ĐỊNH VỊ (Định vị người 80K, Định vị súng 80K).'],
+  ['Liên hệ bằng cách nào?','Nhấn nút LIÊN HỆ để mở Facebook hoặc gọi trực tiếp số điện thoại 0337833219 có sẵn trên thanh điều hướng, cuối trang và hộp thoại mua hàng.']
 ];
 
 const ALL_ITEMS = [...TT_PACKAGES, ...MAKEFILE_AIM, ...MAKEFILE_LOC];
@@ -1036,7 +1066,6 @@ function refreshReveals(scope){
     if (reduce) { el.classList.add('in'); return; }
     io.observe(el);
   });
-  // Reveal anything already inside viewport immediately
   requestAnimationFrame(() => {
     els.forEach(el => {
       const r = el.getBoundingClientRect();
@@ -1053,7 +1082,7 @@ const landing = $('#landing'), serviceApp = $('#serviceApp');
 const ttSec = $('#tt'), mkSec = $('#makefile');
 const burger = $('#burger'), mpanel = $('#mpanel');
 let inService = false;
-let currentView = 'tt'; // 'tt' | 'makefile'
+let currentView = 'tt';
 
 function setMenu(open){ burger.setAttribute('aria-expanded', open); mpanel.classList.toggle('open', open); }
 burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
@@ -1259,7 +1288,7 @@ $('#makefile').addEventListener('click', e => {
   const b = e.target.closest('[data-buy]'); if (b) openModal(b.dataset.buy);
 });
 
-/* ---------- THREE.JS 3D MAXIM VIEWER + HOTSPOTS ---------- */
+/* ---------- THREE.JS 3D VIEWER + HOTSPOTS ---------- */
 const PARTS = [
   { id:'aim-5', label:'Đầu', pos:[0, 1.82, 0.16] },
   { id:'aim-2', label:'Cổ', pos:[0, 1.61, 0.10] },
@@ -1469,7 +1498,6 @@ function animateThree(){
   humanGroup.updateMatrixWorld();
   renderer.render(scene, camera);
 
-  // Project 3D hotspot anchors to 2D screen coordinates
   const w = canvasCard.clientWidth, h = canvasCard.clientHeight;
   PARTS.forEach((pt, idx) => {
     const v = new THREE.Vector3(pt.pos[0], pt.pos[1], pt.pos[2]);
@@ -1509,7 +1537,7 @@ function openModal(id){
   $('#mTitle').textContent = item.name;
   $('#mPrice').textContent = item.price;
   $('#mQty').textContent = item.qty;
-  $('#mDesc').textContent = item.desc + ' Vui lòng chuyển sang Facebook để trao đổi và xác nhận.';
+  $('#mDesc').textContent = item.desc + ' Vui lòng liên hệ qua Facebook hoặc gọi số điện thoại 0337833219 để xác nhận.';
   $('#mConfirm').href = FB_URL;
   veil.classList.add('open'); veil.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lock'); clearInterval(auto);
@@ -1521,7 +1549,6 @@ function closeModal(){
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
 }
 $('#mclose').addEventListener('click', closeModal);
-$('#mCancel').addEventListener('click', closeModal);
 veil.addEventListener('click', e => { if (e.target === veil) closeModal(); });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (veil.classList.contains('open')) closeModal(); else setMenu(false); }
